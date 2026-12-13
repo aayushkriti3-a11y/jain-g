@@ -304,7 +304,7 @@ $$('#modes .opt').forEach(b=>b.addEventListener('click',()=>{st.mode=b.dataset.m
 
 /* when */
 const today=new Date();today.setHours(0,0,0,0);
-const days=Array.from({length:7},(_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i+1);return d});
+const days=Array.from({length:7},(_,i)=>new Date(2026,11,22+i));
 const fmt=d=>d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
 const rec=(d,p)=>{const w=d.getDay();return p>=67?(w===0||w===6):p>=34?(w===5||w===6):(w>=1&&w<=4)};
 function renderDays(){$('#days').innerHTML=days.map((d,i)=>`<button class="day${rec(d,st.pressure)?' rec':''}" data-d="${i}" aria-pressed="${st.day===i}"><small>${d.toLocaleDateString('en-IN',{weekday:'short'})}</small><b>${d.getDate()}</b></button>`).join('');$$('.day').forEach(b=>b.addEventListener('click',()=>{st.day=+b.dataset.d;st.picked=true;renderDays();check()}))}
