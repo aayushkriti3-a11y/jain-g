@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A little question for Jain-G</title>
-<meta name="claude:search" content="A minimal, elegant Christmas-toned invitation asking someone out on a dinner date. One question per screen on a soft blush-white ground: yes or why not, going out or staying in, a day picked by workload, a Jain-friendly menu, a dress-code request, and a gift that unwraps into a date pass. Thin gold line wreath around a black-and-white couple drawing, light snowfall.">
+<meta name="claude:search" content="A playful, flirty date-night invitation on a warm blush background with bold sans headlines and handwritten scribbles. The visitor says yes or reads reasons why, picks going out or staying in, chooses a day by workload, builds a Jain-friendly menu, reads a dress-code request and unwraps a gift into an admit-two ticket. A tilted polaroid of a black-and-white couple drawing, floating hearts and soft pink snow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fdf0f3;--bg2:#ffffff;--ink:#3d0a1a;--mute:#7a4a5a;--line:rgba(74,13,31,.16);--blush:#c8324f;--gold:#a8762e;--serif:'Instrument Serif',Georgia,serif}
+:root{color-scheme:light;--bg:#fff3f0;--bg2:#ffe6e6;--ink:#2b0f16;--mute:#7c4b55;--line:rgba(43,15,22,.14);--blush:#e8334a;--pink:#ff8fab;--gold:#ffc94d;--serif:'Instrument Sans',system-ui,sans-serif;--hand:Caveat,cursive}
 *{box-sizing:border-box;min-width:0}
 html,body{min-height:100%}
-body{margin:0;background:radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg) 60%);background-attachment:fixed;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2{font-family:var(--serif);font-weight:400;line-height:1.04;margin:0;letter-spacing:-.01em}
-em{font-style:italic;color:var(--blush)}
+body{margin:0;background:var(--bg);background-image:radial-gradient(circle at 8% 12%,#ffe0e6 0 160px,transparent 161px),radial-gradient(circle at 94% 88%,#ffe9d6 0 200px,transparent 201px);background-attachment:fixed;color:var(--ink);font:16px/1.55 'Instrument Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:var(--serif);font-weight:700;line-height:1;margin:0;letter-spacing:-.035em}
+em{font-family:var(--hand);font-style:normal;font-weight:700;color:var(--blush);letter-spacing:0;font-size:1.18em;display:inline-block;transform:rotate(-3deg)}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
-:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:999px}
+:focus-visible{outline:2px solid var(--blush);outline-offset:4px;border-radius:999px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -33,18 +33,18 @@ main{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:84px 22p
 .screen{display:none;width:100%;animation:in .7s cubic-bezier(.2,.7,.2,1)}
 .screen.on{display:block}
 @keyframes in{from{opacity:0;transform:translateY(14px)}}
-.btn{border-radius:999px;padding:15px 28px;min-height:52px;font-size:16px;font-weight:500;transition:transform .35s cubic-bezier(.2,.9,.3,1.3),background .2s,color .2s}
-.btn.pri{background:var(--blush);color:#fff}
-.btn.pri:hover{background:#a8263f}
-.btn.sec{border:1px solid var(--line);color:var(--ink)}
-.btn.sec:hover{border-color:var(--blush)}
+.btn{border-radius:16px;padding:15px 26px;min-height:54px;font-size:17px;font-weight:600;transition:transform .35s cubic-bezier(.2,.9,.3,1.3),background .2s,color .2s}
+.btn.pri{background:var(--blush);color:#fff;box-shadow:0 5px 0 #b8213a}
+.btn.pri:hover{background:#d92a41}.btn.pri:active{transform:translateY(3px);box-shadow:0 2px 0 #b8213a}
+.btn.sec{border:2px solid var(--ink);color:var(--ink);background:#fff}
+.btn.sec:hover{border-color:var(--blush);color:var(--blush)}
 .btn:disabled{opacity:.35;cursor:not-allowed}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.eyebrow{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--gold);margin:0 0 10px}
+.eyebrow{font-family:var(--hand);font-size:30px;font-weight:700;color:var(--blush);margin:0 0 8px;display:inline-block;transform:rotate(-2deg)}
 .small{color:var(--mute);font-size:15px}
 .center{text-align:center;max-width:680px;margin:0 auto}
 .center .row{justify-content:center}
-.q{font-size:clamp(40px,6.4vw,72px)}
+.q{font-size:clamp(38px,6vw,64px)}
 </style>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div class="top">
@@ -57,54 +57,55 @@ main{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:84px 22p
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.art{position:relative;width:min(100%,420px);aspect-ratio:1;margin:auto}
-.wreath{position:absolute;inset:0;animation:spin 80s linear infinite}
-.wreath svg{width:100%;height:100%}
-@keyframes spin{to{transform:rotate(360deg)}}
-.plate{position:absolute;inset:14%;border-radius:50%;background:#fff;overflow:hidden;box-shadow:0 0 0 1.5px rgba(74,13,31,.5),0 18px 40px rgba(200,50,79,.12)}
-.plate svg{width:100%;height:100%;display:block}
+.art{position:relative;width:min(100%,400px);margin:auto;padding:20px}
+.pola{background:#fff;padding:14px 14px 0;border-radius:6px;transform:rotate(-4deg);box-shadow:0 22px 50px rgba(43,15,22,.16),0 2px 6px rgba(43,15,22,.08);position:relative}
+.pola .ph{background:#ffe6ea;aspect-ratio:1;border-radius:2px;overflow:hidden}
+.pola .ph svg{width:100%;height:100%;display:block}
+.pola p{margin:0;padding:12px 4px 16px;font-family:var(--hand);font-size:30px;font-weight:700;text-align:center;line-height:1}
+.tape{position:absolute;top:-14px;left:50%;width:110px;height:30px;margin-left:-55px;background:rgba(255,201,77,.75);transform:rotate(3deg)}
+.hearts{position:absolute;inset:0;pointer-events:none}
+.hearts svg{position:absolute;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(8deg)}}
+.sticker{position:absolute;right:-6px;bottom:64px;background:var(--blush);color:#fff;font-weight:700;font-size:13px;padding:8px 12px;border-radius:999px;transform:rotate(8deg);box-shadow:0 6px 14px rgba(232,51,74,.3)}
 .hero h1{font-size:clamp(44px,6.2vw,80px)}
 .hero .small{margin:20px 0 30px;max-width:30em}
 #why{transition:transform .35s cubic-bezier(.2,.9,.3,1.3),opacity .3s}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);text-align:center}.art{width:min(72vw,320px)}.hero .row{justify-content:center}.hero .small{margin-inline:auto}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);text-align:center}.art{width:min(78vw,320px)}.hero .row{justify-content:center}.hero .small{margin-inline:auto}}
 </style>
 <section class="screen on" data-i="0">
   <div class="hero">
     <div class="art">
-      <div class="plate">
-        <svg viewBox="0 0 300 300" role="img" aria-label="Line drawing of a smiling girl with long hair and a smiling guy in rectangular glasses">
+      <div class="pola"><span class="tape"></span><div class="ph"><svg viewBox="0 0 300 300" role="img" aria-label="Line drawing of a smiling girl with long hair and a smiling guy in rectangular glasses">
           <g stroke="#1a1a1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M68 128 Q66 80 106 76 Q146 80 144 128 L152 240 Q106 256 60 240 Z" fill="#1a1a1a"/>
-            <path d="M58 300 Q60 214 106 204 Q150 214 154 300 Z" fill="#fff"/>
-            <path d="M97 176 L97 206 Q106 212 115 206 L115 176" fill="#fff"/>
-            <ellipse cx="106" cy="140" rx="27" ry="35" fill="#fff"/>
+            <path d="M58 300 Q60 214 106 204 Q150 214 154 300 Z" fill="#ffffff"/>
+            <path d="M97 176 L97 206 Q106 212 115 206 L115 176" fill="#ffffff"/>
+            <ellipse cx="106" cy="140" rx="27" ry="35" fill="#ffffff"/>
             <path d="M77 140 Q76 103 106 100 Q136 103 135 140 Q130 114 110 110 Q90 112 77 140Z" fill="#1a1a1a"/>
             <path d="M91 129 Q96 125 101 128M111 128 Q116 125 121 129" stroke-width="2" fill="none"/>
             <path d="M92 138 Q96 133 100 138M112 138 Q116 133 120 138" fill="none"/>
             <path d="M106 141 Q103 149 107 151" fill="none" stroke-width="2"/>
-            <path d="M94 157 Q106 171 118 157 Q106 161 94 157Z" fill="#fff"/>
-            <path d="M132 136 Q139 141 133 150" fill="#fff" stroke-width="2"/>
+            <path d="M94 157 Q106 171 118 157 Q106 161 94 157Z" fill="#ffffff"/>
+            <path d="M132 136 Q139 141 133 150" fill="#ffffff" stroke-width="2"/>
             <circle cx="135" cy="144" r="3.2" fill="#1a1a1a"/>
-            <path d="M96 300 Q108 214 190 204 Q272 214 290 300 Z" fill="#fff"/>
-            <path d="M174 178 L174 210 Q190 220 206 210 L206 178" fill="#fff"/>
+            <path d="M96 300 Q108 214 190 204 Q272 214 290 300 Z" fill="#ffffff"/>
+            <path d="M174 178 L174 210 Q190 220 206 210 L206 178" fill="#ffffff"/>
             <path d="M164 208 Q190 230 216 208" fill="none"/>
-            <ellipse cx="147" cy="136" rx="7" ry="12" fill="#fff"/>
-            <ellipse cx="233" cy="136" rx="7" ry="12" fill="#fff"/>
-            <ellipse cx="190" cy="134" rx="43" ry="51" fill="#fff"/>
+            <ellipse cx="147" cy="136" rx="7" ry="12" fill="#ffffff"/>
+            <ellipse cx="233" cy="136" rx="7" ry="12" fill="#ffffff"/>
+            <ellipse cx="190" cy="134" rx="43" ry="51" fill="#ffffff"/>
             <path d="M145 132 Q136 82 182 74 Q236 70 238 126 Q233 104 220 99 L214 108 L206 98 Q196 108 182 102 L176 112 L170 103 Q158 112 152 134 Z" fill="#1a1a1a"/>
             <path d="M159 112 Q170 108 180 111M200 111 Q210 108 221 112" stroke-width="2.2" fill="none"/>
-            <rect x="155" y="117" width="31" height="23" rx="5" fill="#fff" stroke-width="4.2"/>
-            <rect x="194" y="117" width="31" height="23" rx="5" fill="#fff" stroke-width="4.2"/>
+            <rect x="155" y="117" width="31" height="23" rx="5" fill="#ffffff" stroke-width="4.2"/>
+            <rect x="194" y="117" width="31" height="23" rx="5" fill="#ffffff" stroke-width="4.2"/>
             <path d="M186 125 Q190 121 194 125M155 123 L144 126M225 123 L236 126" stroke-width="3.4" fill="none"/>
             <path d="M163 131 Q170 125 177 131M203 131 Q210 125 217 131" fill="none" stroke-width="2.2"/>
             <path d="M190 141 Q185 153 190 157 Q195 158 198 155" fill="none" stroke-width="2.2"/>
             <path d="M173 164 Q190 157 207 164" stroke-width="3.2" fill="none"/>
-            <path d="M168 169 Q190 197 212 169 Q190 175 168 169Z" fill="#fff"/>
+            <path d="M168 169 Q190 197 212 169 Q190 175 168 169Z" fill="#ffffff"/>
             <path d="M156 158 Q166 186 190 191 Q214 186 224 158" fill="none" stroke-width="2" stroke-dasharray="0.1 6"/>
           </g>
-        </svg>
-      </div>
-      <div class="wreath"><svg id="wreath" viewBox="-200 -200 400 400" aria-hidden="true"></svg></div>
+        </svg></div><p>us ♡</p><span class="sticker">Christmas edition</span></div><div class="hearts"><svg viewBox="0 0 24 24" width="34" height="34" style="left:-4%;top:8%;animation-delay:0s" aria-hidden="true"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z" fill="#e8334a"/></svg><svg viewBox="0 0 24 24" width="24" height="24" style="left:88%;top:2%;animation-delay:0.6s" aria-hidden="true"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z" fill="#ff8fab"/></svg><svg viewBox="0 0 24 24" width="30" height="30" style="left:94%;top:58%;animation-delay:1.2s" aria-hidden="true"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z" fill="#e8334a"/></svg><svg viewBox="0 0 24 24" width="22" height="22" style="left:-2%;top:70%;animation-delay:1.8s" aria-hidden="true"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z" fill="#ff8fab"/></svg><svg viewBox="0 0 24 24" width="18" height="18" style="left:70%;top:92%;animation-delay:0.9s" aria-hidden="true"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z" fill="#ffc94d"/></svg></div>
     </div>
     <div>
       <p class="eyebrow">Hey, Jain-G</p>
@@ -121,17 +122,17 @@ main{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:84px 22p
 <style>
 .modal{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:20px;background:rgba(61,10,26,.28);backdrop-filter:blur(6px)}
 .modal.on{display:grid}
-.sheet{width:min(100%,440px);background:#fff;color:var(--ink);box-shadow:0 30px 60px rgba(61,10,26,.18);border-radius:28px;padding:32px 28px 26px;animation:in .45s cubic-bezier(.2,.7,.2,1)}
-.sheet h2{font-size:38px}
+.sheet{width:min(100%,440px);background:#fff;color:var(--ink);box-shadow:0 30px 60px rgba(43,15,22,.18);border-radius:24px;border:2px solid var(--ink);padding:32px 28px 26px;animation:in .45s cubic-bezier(.2,.7,.2,1)}
+.sheet h2{font-size:36px}
 .sheet ol{list-style:none;padding:0;margin:20px 0 26px;counter-reset:r}
 .sheet li{counter-increment:r;display:grid;grid-template-columns:34px minmax(0,1fr);padding:12px 0;border-top:1px solid rgba(74,13,31,.18);font-size:16px}
-.sheet li::before{content:counter(r);font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.1}
+.sheet li::before{content:counter(r);font-family:var(--hand);font-weight:700;font-size:28px;line-height:.9;color:var(--blush)}
 .sheet .btn.pri{background:var(--blush);color:#fff}
 .sheet .btn.sec{border-color:var(--line);color:var(--ink)}
 </style>
 <div class="modal" id="whyModal" role="dialog" aria-modal="true" aria-labelledby="whyT">
   <div class="sheet">
-    <h2 id="whyT">Reasons why</h2>
+    <h2 id="whyT">Reasons <em>why</em></h2>
     <ol>
       <li><span>You will have the best time.</span></li>
       <li><span>The yummiest private chef you can have <i>(in both ways :P)</i></span></li>
@@ -143,10 +144,10 @@ main{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:84px 22p
 
 <style>
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:40px auto 34px;max-width:560px}
-.opt{border:1px solid var(--line);border-radius:24px;padding:28px 16px 22px;display:flex;flex-direction:column;align-items:center;gap:14px;transition:border-color .2s,background .2s,transform .3s}
+.opt{border:2px solid var(--line);background:#fff;border-radius:20px;padding:28px 16px 22px;display:flex;flex-direction:column;align-items:center;gap:14px;transition:border-color .2s,background .2s,transform .3s}
 .opt svg{width:64px;height:64px}
 .opt span{font-size:16px;font-weight:500}
-.opt[aria-pressed=true]{border-color:var(--blush);background:#fff;transform:translateY(-3px)}
+.opt[aria-pressed=true]{border-color:var(--blush);background:#fff0f2;transform:translateY(-3px) rotate(-1deg);box-shadow:0 6px 0 var(--blush)}
 .opt[aria-pressed=true] svg{color:var(--blush)}
 .opt svg{color:var(--mute);transition:color .2s}
 </style>
@@ -168,14 +169,14 @@ main{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:84px 22p
 input[type=range]{width:100%;height:36px;accent-color:var(--blush)}
 .scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.day{border:1px solid var(--line);border-radius:16px;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;transition:all .2s}
+.day{border:2px solid var(--line);background:#fff;border-radius:14px;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;transition:all .2s}
 .day small{font-size:12px;color:var(--mute)}
-.day b{font-family:var(--serif);font-size:26px;font-weight:400;line-height:1}
-.day.rec::after{content:"";position:absolute;bottom:7px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.day b{font-family:var(--serif);font-size:24px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.day.rec::after{content:"";position:absolute;bottom:6px;width:6px;height:6px;border-radius:50%;background:var(--pink)}
 .day[aria-pressed=true]{background:var(--blush);color:#fff;border-color:var(--blush)}
 .day[aria-pressed=true] small{color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;font-size:14px;transition:all .2s}
+.chip{border:2px solid var(--line);background:#fff;font-weight:500;border-radius:999px;padding:10px 16px;min-height:44px;font-size:14px;transition:all .2s}
 .chip[aria-pressed=true]{background:var(--blush);color:#fff;border-color:var(--blush)}
 .when .row{justify-content:center;margin-top:36px}
 </style>
@@ -186,7 +187,7 @@ input[type=range]{width:100%;height:36px;accent-color:var(--blush)}
       <div class="lbl"><span>Work pressure</span><b id="mood"></b></div>
       <input type="range" id="pressure" min="0" max="100" value="30" aria-label="Work pressure">
       <div class="scale"><span>Chill</span><span>Deadline</span></div>
-      <div class="lbl"><span>Day</span><span><span style="color:var(--gold)">●</span> suggested</span></div>
+      <div class="lbl"><span>Day</span><span><span style="color:var(--pink)">●</span> suggested</span></div>
       <div class="days" id="days"></div>
       <div class="lbl"><span>Time</span></div>
       <div class="chips" id="times"></div>
@@ -213,8 +214,8 @@ input[type=range]{width:100%;height:36px;accent-color:var(--blush)}
 </section>
 
 <style>
-.code{display:inline-block;margin:26px 0 34px;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute);border:1px solid var(--line);border-radius:12px;padding:8px 14px}
-.code b{color:var(--gold);font-weight:400}
+.code{display:inline-block;margin:26px 0 34px;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#fff;background:var(--ink);border-radius:10px;padding:8px 14px;transform:rotate(-2deg)}
+.code b{color:var(--pink);font-weight:400}
 </style>
 <section class="screen" data-i="4">
   <div class="center">
@@ -233,16 +234,16 @@ input[type=range]{width:100%;height:36px;accent-color:var(--blush)}
 .gift .lid{transition:transform .9s cubic-bezier(.3,1.4,.5,1),opacity .9s;transform-origin:75px 60px}
 .gift.open{animation:none}
 .gift.open .lid{transform:translate(40px,-90px) rotate(25deg);opacity:0}
-.ticket{display:none;max-width:440px;margin:30px auto 0;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 24px 50px rgba(200,50,79,.12);border-radius:24px;text-align:left;overflow:hidden;animation:in .8s cubic-bezier(.2,.7,.2,1)}
+.ticket{display:none;max-width:440px;margin:30px auto 0;background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--blush);position:relative;border-radius:24px;text-align:left;overflow:hidden;animation:in .8s cubic-bezier(.2,.7,.2,1)}
 .ticket.on{display:block}
-.tk-h{display:flex;justify-content:space-between;align-items:baseline;padding:22px 24px 0;gap:10px}
-.tk-h b{font-family:var(--serif);font-size:30px;font-weight:400}
-.tk-h span{font-size:13px;opacity:.7}
+.tk-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:16px 24px;gap:4px 10px;background:var(--blush);color:#fff}
+.tk-h b{font-family:var(--serif);font-size:26px;font-weight:700;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap}
+.tk-h span{font-family:var(--hand);font-size:24px;font-weight:700;white-space:nowrap}
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;padding:18px 24px 22px}
-.fields small{display:block;font-size:12px;opacity:.65}
-.fields span{font-size:15px;font-weight:500}
+.fields small{display:block;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.fields span{font-size:16px;font-weight:600}
 .fields .wide{grid-column:1/-1}
-.perf{border-top:1.5px dashed rgba(74,13,31,.3);margin:0 24px}
+.perf{border-top:2px dashed var(--ink);margin:0 24px;position:relative}.perf::before,.perf::after{content:'';position:absolute;top:-14px;width:26px;height:26px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}.perf::before{left:-39px;clip-path:inset(0 0 0 50%)}.perf::after{right:-39px;clip-path:inset(0 50% 0 0)}
 .cta{padding:18px 24px 22px;display:flex;flex-wrap:wrap;gap:10px}
 .cta .btn.pri{background:var(--blush);color:#fff;text-decoration:none;flex:1;text-align:center}
 .cta .btn.sec{border-color:var(--line);color:var(--ink)}
@@ -252,15 +253,15 @@ input[type=range]{width:100%;height:36px;accent-color:var(--blush)}
   <div class="center">
     <h2 class="q" id="finT">Something for <em>you.</em></h2>
     <button class="gift" id="gift" aria-label="Open the gift">
-      <svg viewBox="0 0 150 160" fill="none" stroke="#c8324f" stroke-width="1.6" stroke-linejoin="round">
-        <rect x="18" y="70" width="114" height="86" rx="4"/>
-        <path d="M75 70v86" stroke="#a8762e"/>
-        <g class="lid"><rect x="10" y="50" width="130" height="22" rx="4"/><path d="M75 50v22" stroke="#a8762e"/><path d="M75 50c-10-22-38-26-36-8 2 12 26 8 36 8zM75 50c10-22 38-26 36-8-2 12-26 8-36 8z" stroke="#a8762e"/></g>
+      <svg viewBox="0 0 150 160" fill="none" stroke="#2b0f16" stroke-width="2" stroke-linejoin="round">
+        <rect x="18" y="70" width="114" height="86" rx="6" fill="#e8334a"/>
+        <path d="M75 70v86" stroke="#ffc94d" stroke-width="5"/>
+        <g class="lid"><rect x="10" y="50" width="130" height="22" rx="6" fill="#ff8fab"/><path d="M75 50v22" stroke="#ffc94d" stroke-width="5"/><path d="M75 50c-10-22-38-26-36-8 2 12 26 8 36 8zM75 50c10-22 38-26 36-8-2 12-26 8-36 8z" stroke="#ffc94d" stroke-width="5"/></g>
       </svg>
     </button>
     <p class="small" id="tap">Tap to unwrap</p>
     <div class="ticket" id="ticket">
-      <div class="tk-h"><b>Date pass</b><span>Jain-G × Aayush</span></div>
+      <div class="tk-h"><b>Admit two</b><span>Jain-G + Aayush</span></div>
       <div class="fields" id="fields"></div>
       <div class="perf"></div>
       <div class="cta">
@@ -280,17 +281,10 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const st={mode:'out',pressure:30,day:null,picked:false,time:'8:00 PM',dishes:new Set()};
 let cur=0;const hist=[];
 
-/* wreath: thin line botanicals */
-const sprig=a=>`<g transform="rotate(${a}) translate(0 -178)"><path d="M0 0c-6-8-14-10-20-8 4 6 12 10 20 8zM0 0c6-8 14-10 20-8-4 6-12 10-20 8z" stroke="#a8762e" stroke-width="1.2" fill="none"/></g>`;
-const bloom=a=>`<g transform="rotate(${a}) translate(0 -178)">${[0,72,144,216,288].map(r=>`<ellipse rx="4.5" ry="9" cy="-8" transform="rotate(${r})" fill="none" stroke="#c8324f" stroke-width="1.2"/>`).join('')}<circle r="2.6" fill="#a8762e"/></g>`;
-const berry=a=>`<g transform="rotate(${a}) translate(0 -178)"><circle r="3" fill="#c8324f"/><circle cx="6" cy="3" r="2.4" fill="#c8324f"/></g>`;
-let w=`<circle r="178" fill="none" stroke="#a8762e" stroke-width=".8" opacity=".55"/>`;
-for(let i=0;i<24;i++){const a=i*15;w+=i%4===0?bloom(a):i%4===2?berry(a):sprig(a)}
-$('#wreath').innerHTML=w;
 
 /* progress: string of lights */
 const P=6;
-function prog(){let s=`<path d="M4 8 Q40 22 75 8 T146 8" stroke="rgba(168,118,46,.5)" fill="none" stroke-width="1"/>`;for(let i=0;i<P;i++){const x=10+i*26,y=8+Math.sin((x-4)/142*Math.PI*2)*-0+ (i%2?12:9);const on=i<=cur;s+=`<ellipse cx="${x+3}" cy="${y+6}" rx="3.6" ry="5.4" fill="${on?['#c8324f','#a8762e','#e98aa3'][i%3]:'rgba(74,13,31,.14)'}" ${on?'style="filter:drop-shadow(0 0 4px rgba(200,50,79,.6))"':''}/>`}$('#prog').innerHTML=s}
+function prog(){let s='';for(let i=0;i<P;i++){const on=i<=cur;s+=`<path transform="translate(${4+i*24} 6) scale(.9)" d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z" fill="${on?'#e8334a':'none'}" stroke="${on?'#e8334a':'rgba(43,15,22,.25)'}" stroke-width="1.6"/>`}$('#prog').innerHTML=s}
 
 function go(n,push=true){if(push)hist.push(cur);cur=n;$$('.screen').forEach(s=>s.classList.toggle('on',+s.dataset.i===n));$('#back').classList.toggle('on',n>0);prog();scrollTo({top:0,behavior:'smooth'});if(n===5)resetGift()}
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
@@ -345,7 +339,7 @@ $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writ
 const cv=$('#snow'),cx=cv.getContext('2d');let fl=[],on=!matchMedia('(prefers-reduced-motion:reduce)').matches,raf;
 function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
 function seed(){fl=Array.from({length:Math.min(55,innerWidth/20)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.8+Math.random()*1.8,s:.25+Math.random()*.6,w:Math.random()*6,a:.25+Math.random()*.45}))}
-function tick(){cx.clearRect(0,0,innerWidth,innerHeight);for(const f of fl){f.y+=f.s;f.w+=.015;f.x+=Math.sin(f.w)*.3;if(f.y>innerHeight+4){f.y=-4;f.x=Math.random()*innerWidth}cx.fillStyle=`rgba(232,140,165,${f.a})`;cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()}raf=requestAnimationFrame(tick)}
+function tick(){cx.clearRect(0,0,innerWidth,innerHeight);for(const f of fl){f.y+=f.s;f.w+=.015;f.x+=Math.sin(f.w)*.3;if(f.y>innerHeight+4){f.y=-4;f.x=Math.random()*innerWidth}cx.fillStyle=`rgba(255,143,171,${f.a})`;cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()}raf=requestAnimationFrame(tick)}
 function setSnow(v){on=v;$('#snowbtn').textContent=v?'Snow on':'Snow off';$('#snowbtn').setAttribute('aria-pressed',v);cancelAnimationFrame(raf);cx.clearRect(0,0,innerWidth,innerHeight);if(v)tick()}
 addEventListener('resize',()=>{size();seed()});size();seed();setSnow(on);
 $('#snowbtn').addEventListener('click',()=>setSnow(!on));
